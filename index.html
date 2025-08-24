@@ -2,24 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Xavier - Your AI Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavier - Your Voice AI</title>
 </head>
 <body>
   <h1>Hello, I am Xavier 🤖</h1>
-  <p>Ask me anything!</p>
+  <p>Ask me anything by speaking!</p>
+
+  <button id="startBtn">🎤 Talk to me</button>
+  <p id="output"></p>
 
   <script>
-    // Basic voice test
-    function speak(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      speechSynthesis.speak(utterance);
-    }
+    // Speech Recognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.lang = "en-US";
 
-    // Test on page load
-    window.onload = () => {
-      speak("Hello, I am Xavier. How can I help you?");
+    const output = document.getElementById("output");
+    const startBtn = document.getElementById("startBtn");
+
+    startBtn.addEventListener("click", () => {
+      recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+      const userSpeech = event.results[0][0].transcript;
+      output.innerText = "You said: " + userSpeech;
+      speak("You asked: " + userSpeech + ". I will answer soon!");
     };
+
+    // Text to Speech
+    function speak(text) {
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(text);
+      synth.speak(utterance);
+    }
   </script>
 </body>
 </html>
+
